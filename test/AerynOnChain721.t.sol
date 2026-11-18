@@ -17,8 +17,8 @@ contract AerynOnChain721Test is Test {
 
         assertEq(collection.ownerOf(0), address(this));
         assertEq(collection.ownerOf(1), address(this));
-        assertEq(collection.tokenURI(0), collection.tokenURI(0));
         assertTrue(_startsWith(collection.tokenURI(0), "data:application/json;base64,"));
+        assertTrue(keccak256(bytes(collection.tokenURI(0))) != keccak256(bytes(collection.tokenURI(1))));
     }
 
     function test_NonOwnerCannotMint() public {
@@ -33,8 +33,8 @@ contract AerynOnChain721Test is Test {
             collection.mint();
         }
 
-        assertEq(collection.totalSupply(), 0); // ERC-721 base does not expose totalSupply.
-        vm.expectRevert(bytes("Max supply reached"));
+        assertEq(collection.ownerOf(99), address(this));
+        vm.expectRevert(abi.encodeWithSignature("Error(string)", "Max supply reached"));
         collection.mint();
     }
 
