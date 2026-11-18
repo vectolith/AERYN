@@ -1,29 +1,40 @@
-name: AERYN contract CI
+name: AERYN Contract CI
 
 on:
   push:
-    branches: [main]
+    branches:
+      - main
+      - test/aeryn-contract-ci
+    paths:
+      - "src/**"
+      - "test/**"
+      - "script/**"
+      - "foundry.toml"
+      - ".github/workflows/contract-ci.yml"
   pull_request:
-    branches: [main]
+    paths:
+      - "src/**"
+      - "test/**"
+      - "script/**"
+      - "foundry.toml"
+      - ".github/workflows/contract-ci.yml"
 
 permissions:
   contents: read
-
-concurrency:
-  group: aeryn-contract-ci-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: true
 
 jobs:
   foundry:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Check out repository and submodules
+        uses: actions/checkout@v4
         with:
           submodules: recursive
-      - uses: foundry-rs/foundry-toolchain@v1
+      - name: Install Foundry
+        uses: foundry-rs/foundry-toolchain@v1
         with:
           version: stable
-      - name: Build contracts
+      - name: Compile contracts and scripts
         run: forge build
       - name: Run contract tests
-        run: forge test -vvv
+        run: forge test --gas-report
