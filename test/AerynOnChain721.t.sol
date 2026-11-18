@@ -3,9 +3,14 @@ pragma solidity ^0.8.20;
 
 import "forge-std/Test.sol";
 import "../src/AerynOnChain721.sol";
+import "@openzeppelin/contracts/token/ERC721/IERC721Receiver.sol";
 
-contract AerynOnChain721Test is Test {
+contract AerynOnChain721Test is Test, IERC721Receiver {
     AerynOnChain721 internal collection;
+
+    function onERC721Received(address, address, uint256, bytes calldata) external pure returns (bytes4) {
+        return IERC721Receiver.onERC721Received.selector;
+    }
 
     function setUp() public {
         collection = new AerynOnChain721();
