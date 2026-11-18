@@ -2,6 +2,8 @@
 
 AERYN is a small ERC-721 collection whose token metadata and SVG artwork are generated on-chain. The current contract is intentionally owner-minted: only the contract owner can call `mint()`. It is **not** a public permissionless mint, and the repository does not claim that a production deployment exists.
 
+AERYN is a Vectolith product and a standalone on-chain generative-art collection. It owns its contract source, token metadata, deployment configuration, ownership controls, tests, chain verification and release lifecycle. It does not require PLUCO Network, VaultETH, Velnor, Models by Vectolith or another Vectolith product. Any marketplace, wallet or indexing integration remains optional.
+
 ## Current implementation
 
 - ERC-721 token contract: `src/AerynOnChain721.sol`
