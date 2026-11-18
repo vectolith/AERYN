@@ -6,27 +6,31 @@ import {AerynOnChain721} from "../src/AerynOnChain721.sol";
 
 contract AerynOnChain721Test is Test {
     AerynOnChain721 internal collection;
+    address internal owner = makeAddr("owner");
     address internal nonOwner = makeAddr("non-owner");
     address internal recipient = makeAddr("recipient");
 
     function setUp() public {
+        vm.prank(owner);
         collection = new AerynOnChain721();
     }
 
     function test_DeployerIsOwnerAndCollectionMetadataIsStable() public view {
-        assertEq(collection.owner(), address(this));
+        assertEq(collection.owner(), owner);
         assertEq(collection.name(), "Aeryn OnChain");
         assertEq(collection.symbol(), "AERYN");
         assertEq(collection.MAX_SUPPLY(), 100);
     }
 
     function test_OwnerCanMintSequentialTokenIds() public {
+        vm.startPrank(owner);
         collection.mint();
         collection.mint();
+        vm.stopPrank();
 
-        assertEq(collection.balanceOf(address(this)), 2);
-        assertEq(collection.ownerOf(0), address(this));
-        assertEq(collection.ownerOf(1), address(this));
+        assertEq(collection.balanceOf(owner), 2);
+        assertEq(collection.ownerOf(0), owner);
+        assertEq(collection.ownerOf(1), owner);
     }
 
     function test_NonOwnerCannotMint() public {
@@ -36,18 +40,22 @@ contract AerynOnChain721Test is Test {
     }
 
     function test_MintStopsAtTheHardMaximumSupply() public {
+        vm.startPrank(owner);
         for (uint256 i = 0; i < collection.MAX_SUPPLY(); i++) {
             collection.mint();
         }
+        vm.stopPrank();
 
-        assertEq(collection.balanceOf(address(this)), collection.MAX_SUPPLY());
-        assertEq(collection.ownerOf(collection.MAX_SUPPLY() - 1), address(this));
+        assertEq(collection.balanceOf(owner), collection.MAX_SUPPLY());
+        assertEq(collection.ownerOf(collection.MAX_SUPPLY() - 1), owner);
 
+        vm.prank(owner);
         vm.expectRevert(bytes("Max supply reached"));
         collection.mint();
     }
 
     function test_TokenUriIsOnChainBase64JsonAndRequiresOwnership() public {
+        vm.prank(owner);
         collection.mint();
 
         string memory uri = collection.tokenURI(0);
@@ -59,10 +67,12 @@ contract AerynOnChain721Test is Test {
     }
 
     function test_ArtworkTokenCanBeTransferredWithoutChangingItsMetadataUri() public {
+        vm.prank(owner);
         collection.mint();
         string memory originalUri = collection.tokenURI(0);
 
-        collection.transferFrom(address(this), recipient, 0);
+        vm.prank(owner);
+        collection.transferFrom(owner, recipient, 0);
 
         assertEq(collection.ownerOf(0), recipient);
         assertEq(collection.tokenURI(0), originalUri);
