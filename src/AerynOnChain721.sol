@@ -40,7 +40,8 @@ contract AerynOnChain721 is ERC721, Ownable {
             bytes(
                 string(
                     abi.encodePacked(
-                        '{"name": "Aeryn OnChain #', tokenId.toString(), 
+                        '{"name": "Aeryn OnChain #',
+                        tokenId.toString(),
                         '", "description": "Fully on-chain art collection deployed on Base", "image": "data:image/svg+xml;base64,',
                         Base64.encode(bytes(svg)),
                         '"}'
