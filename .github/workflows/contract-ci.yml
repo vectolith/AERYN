@@ -9,6 +9,8 @@ on:
       - "src/**"
       - "test/**"
       - "script/**"
+      - "lib/**"
+      - ".gitmodules"
       - "foundry.toml"
       - ".github/workflows/contract-ci.yml"
   pull_request:
@@ -16,6 +18,8 @@ on:
       - "src/**"
       - "test/**"
       - "script/**"
+      - "lib/**"
+      - ".gitmodules"
       - "foundry.toml"
       - ".github/workflows/contract-ci.yml"
   workflow_dispatch:
