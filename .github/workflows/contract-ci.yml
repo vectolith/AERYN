@@ -18,6 +18,7 @@ on:
       - "script/**"
       - "foundry.toml"
       - ".github/workflows/contract-ci.yml"
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -35,6 +36,8 @@ jobs:
         uses: foundry-rs/foundry-toolchain@dba66c27052e63476d886f22216e119ba7e615bf # v1.9.2
         with:
           version: stable
+      - name: Check Solidity formatting
+        run: forge fmt --check
       - name: Compile contracts and scripts
         run: forge build
       - name: Run contract tests
